@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "VHDL: simula",
+      "type": "process",
+      "command": "make",
+      "args": ["sim"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "VHDL: apri forme d’onda",
+      "type": "process",
+      "command": "make",
+      "args": ["wave"],
+      "problemMatcher": []
+    }
+  ]
+}
