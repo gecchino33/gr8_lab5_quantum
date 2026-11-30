@@ -1,0 +1,10 @@
+[*] GTKWave Analyzer save file
+@28
+tb_mux_4to1.sel[1:0]
+@22
+tb_mux_4to1.behavioral_dut.a[7:0]
+tb_mux_4to1.behavioral_dut.b[7:0]
+tb_mux_4to1.behavioral_dut.c[7:0]
+tb_mux_4to1.behavioral_dut.d[7:0]
+tb_mux_4to1.y_structural[7:0]
+tb_mux_4to1.y_behavioral[7:0]
