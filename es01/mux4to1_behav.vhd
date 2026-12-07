@@ -1,7 +1,7 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
-entity mux4to1_behavioral is
+entity mux4to1_behav is
     port (
         a, b, c, d : in std_logic_vector(7 downto 0);
         sel        : in std_logic_vector(1 downto 0);
@@ -9,7 +9,7 @@ entity mux4to1_behavioral is
     );
 end entity;
 
-architecture behavioral of mux4to1_behavioral is
+architecture behavioral of mux4to1_behav is
 begin
     process (a, b, c, d, sel)
     begin

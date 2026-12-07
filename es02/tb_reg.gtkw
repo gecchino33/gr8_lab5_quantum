@@ -1,0 +1,8 @@
+[*] GTKWave Analyzer save file
+@28
+tb_reg.clk
+tb_reg.rst_n
+@22
+tb_reg.d_word[7:0]
+tb_reg.q_word_sync[7:0]
+tb_reg.q_word_async[7:0]

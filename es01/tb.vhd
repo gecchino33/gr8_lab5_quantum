@@ -2,44 +2,53 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
-entity tb_mux_2to1 is
+entity tb_mux_4to1 is
 end entity;
 
-architecture sim of tb_mux_2to1 is
-    signal a, b, sel : std_logic;
-    signal y_structural, y_behavioral : std_logic;
+architecture sim of tb_mux_4to1 is
+    type input_words is array (0 to 3) of std_logic_vector(7 downto 0);
+    signal inputs : input_words;
+    signal sel : std_logic_vector(1 downto 0);
+    signal y_structural, y_behavioral : std_logic_vector(7 downto 0);
 begin
-    structural_dut : entity work.mux2to1_structural
-        port map (a => a, b => b, sel => sel, y => y_structural);
+    structural_dut : entity work.mux4to1_struct
+        port map (
+            a => inputs(0), b => inputs(1), c => inputs(2), d => inputs(3),
+            sel => sel, y => y_structural
+        );
 
-    behavioral_dut : entity work.mux2to1_behavioral
-        port map (a => a, b => b, sel => sel, y => y_behavioral);
+    behavioral_dut : entity work.mux4to1_behav
+        port map (
+            a => inputs(0), b => inputs(1), c => inputs(2), d => inputs(3),
+            sel => sel, y => y_behavioral
+        );
 
     stimulus : process
-        variable inputs : std_logic_vector(2 downto 0);
-        variable expected : std_logic;
+        variable words : input_words;
     begin
-        for combination in 0 to 7 loop
-            inputs := std_logic_vector(to_unsigned(combination, inputs'length));
-            a <= inputs(2);
-            b <= inputs(1);
-            sel <= inputs(0);
-            if inputs(0) = '0' then
-                expected := inputs(2);
-            else
-                expected := inputs(1);
-            end if;
+        -- Each input traverses all byte values. Offsets keep the four inputs distinct.
+        for value in 0 to 255 loop
+            for channel in words'range loop
+                words(channel) := std_logic_vector(to_unsigned((value + 63 * channel) mod 256, 8));
+            end loop;
+            inputs <= words;
 
-            wait for 12.5 ns;
-            assert y_structural = expected
-                report "2:1 structural: combination " & integer'image(combination)
-                severity failure;
-            assert y_behavioral = expected
-                report "2:1 behavioral: combination " & integer'image(combination)
-                severity failure;
+            for selection in words'range loop
+                sel <= std_logic_vector(to_unsigned(selection, sel'length));
+                wait for 10 ns;
+
+                assert y_structural = words(selection)
+                    report "4:1 structural: value " & integer'image(value) &
+                           ", selection " & integer'image(selection)
+                    severity failure;
+                assert y_behavioral = words(selection)
+                    report "4:1 behavioral: value " & integer'image(value) &
+                           ", selection " & integer'image(selection)
+                    severity failure;
+            end loop;
         end loop;
 
-        report "2:1: all 8 combinations passed for both implementations";
+        report "4:1: all 1024 cases passed for both implementations";
         wait;
     end process;
 end architecture;

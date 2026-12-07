@@ -1,0 +1,7 @@
+[*] GTKWave Analyzer save file
+@28
+tb_ff.clk
+tb_ff.rst_n
+tb_ff.d_bit
+tb_ff.q_bit_sync
+tb_ff.q_bit_async

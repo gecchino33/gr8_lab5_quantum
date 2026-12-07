@@ -1,0 +1,12 @@
+[*] GTKWave Analyzer save file
+@22
+tb_adder.a[7:0]
+tb_adder.b[7:0]
+@28
+tb_adder.cin
+@22
+tb_adder.sum_struct[7:0]
+tb_adder.sum_behav[7:0]
+@28
+tb_adder.cout_struct
+tb_adder.cout_behav
