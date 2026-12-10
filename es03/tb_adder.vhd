@@ -6,6 +6,8 @@ entity tb_adder is
 end entity;
 
 architecture sim of tb_adder is
+    constant clock_period : time := 10 ns;
+    signal clk : std_logic := '0';
     signal a, b : std_logic_vector(7 downto 0);
     signal cin, cout_struct, cout_behav : std_logic;
     signal sum_struct, sum_behav : std_logic_vector(7 downto 0);
@@ -15,6 +17,14 @@ begin
 
     behavioral_dut : entity work.adder_behav
         port map (a => a, b => b, cin => cin, sum => sum_behav, cout => cout_behav);
+
+    clock_driver : process
+    begin
+        clk <= '0';
+        wait for clock_period / 2;
+        clk <= '1';
+        wait for clock_period / 2;
+    end process;
 
     stimulus : process
         variable expected : std_logic_vector(8 downto 0);
@@ -27,7 +37,7 @@ begin
                     cin <= to_unsigned(carry_in, 1)(0);
                     expected := std_logic_vector(to_unsigned(lhs + rhs + carry_in, expected'length));
 
-                    wait for 10 ns;
+                    wait until rising_edge(clk);
                     assert (cout_struct & sum_struct) = expected
                         report "Ripple-carry: " & integer'image(lhs) & " + " &
                                integer'image(rhs) & " + " & integer'image(carry_in)
@@ -36,11 +46,12 @@ begin
                         report "Behavioral: " & integer'image(lhs) & " + " &
                                integer'image(rhs) & " + " & integer'image(carry_in)
                         severity failure;
+                    wait until falling_edge(clk);
                 end loop;
             end loop;
         end loop;
 
         report "es03: all 131072 combinations passed for both adders";
-        wait;
+        std.env.finish;
     end process;
 end architecture;

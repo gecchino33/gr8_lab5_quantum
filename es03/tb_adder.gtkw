@@ -1,4 +1,6 @@
 [*] GTKWave Analyzer save file
+@28
+tb_adder.clk
 @22
 tb_adder.a[7:0]
 tb_adder.b[7:0]
